@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>budget-webpage</title>
+    <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+    <h1>budget-checker</h1><hr>
+     <div class="view">
+        Total Income :
+     <div id="total-income" style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div>
+     Total Expense:
+     <div id="total-expense"  style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div>
+     net-income:
+     <div id="net-income" style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div></div><br><br>
+    
+
+     <div class="end"><input type="text"  placeholder="item" id="item" >
+    <input type="number"  placeholder="amount" id="amount" style="width: 90px;"><br><br><br>
+
+    <select id="type" style="padding: 9px 50px;">
+        <option id="expense">expense</option>
+    <option id="income">income</option>
+    </select><br><br><br>
+    <br>
+
+    <input type="button" value="ADD" onclick="addd()" id="add">
+
+    <div id="display" >
+            <h4>items</h4>
+            <ul id="money"></ul>
+           
+        </div></div>
+    
+
+
+    <script src="script.js"> </script>
+</body>
+</html>

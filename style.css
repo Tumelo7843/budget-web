@@ -1,0 +1,82 @@
+
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: auto;
+            padding: 20px;
+            width: 60%;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .view {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .end {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="button"] {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="button"]:hover {
+            background-color: #218838;
+        }
+        option[ id=expense]
+        {
+            background-color: red;
+        }
+
+        #display {
+            margin-top: 20px;
+        }
+
+        #money {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        #money li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

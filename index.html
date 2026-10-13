@@ -1,42 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>budget-webpage</title>
-    <link rel="stylesheet" href="style.css">
-  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Ledger — Personal budget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>budget-checker</h1><hr>
-     <div class="view">
-        Total Income :
-     <div id="total-income" style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div>
-     Total Expense:
-     <div id="total-expense"  style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div>
-     net-income:
-     <div id="net-income" style="border: 2px solid; width: 20%; height: 3rem;"><p></p></div></div><br><br>
-    
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Ledger home"><span class="brand-mark">L</span><span>ledger<span class="brand-period">.</span></span></a>
+      <div class="side-label">YOUR MONEY</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+      <div class="sidebar-note"><span class="note-orb" aria-hidden="true"></span><p>Small choices add up.<br><strong>Keep your money in view.</strong></p></div>
+      <div class="sidebar-bottom"><span class="avatar">T</span><div><strong>Personal account</strong><small>South Africa · ZAR</small></div><span class="more">···</span></div>
+    </aside>
 
-     <div class="end"><input type="text"  placeholder="item" id="item" >
-    <input type="number"  placeholder="amount" id="amount" style="width: 90px;"><br><br><br>
+    <main id="top" class="main-content">
+      <header class="topbar"><div><div class="eyebrow">YOUR FINANCES, IN FOCUS</div><h1>Good money habits<br><span>start with a clear view.</span></h1></div><div class="date-chip"><span class="date-icon">◷</span><span id="today-date">Today</span></div></header>
 
-    <select id="type" style="padding: 9px 50px;">
-        <option id="expense">expense</option>
-    <option id="income">income</option>
-    </select><br><br><br>
-    <br>
+      <section id="overview" class="overview-section" aria-labelledby="overview-title">
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2 id="overview-title">This month</h2></div><div class="currency-label"><span class="currency-dot"></span> All amounts in ZAR</div></div>
+        <div class="summary-grid">
+          <article class="summary-card balance-card"><div class="card-top"><span>Available balance</span><span class="card-symbol">◒</span></div><div class="summary-value" id="net-income">R 0.00</div><div class="balance-foot"><span class="balance-indicator"></span><span id="balance-note">Your income minus expenses</span></div><div class="balance-watermark">R</div></article>
+          <article class="summary-card"><div class="card-top"><span>Money in</span><span class="metric-icon income-icon">↙</span></div><div class="summary-value" id="total-income">R 0.00</div><div class="metric-caption">Total income recorded</div><div class="mini-rule income-rule"></div></article>
+          <article class="summary-card"><div class="card-top"><span>Money out</span><span class="metric-icon expense-icon">↗</span></div><div class="summary-value" id="total-expense">R 0.00</div><div class="metric-caption">Total expenses recorded</div><div class="mini-rule expense-rule"></div></article>
+        </div>
+      </section>
 
-    <input type="button" value="ADD" onclick="addd()" id="add">
+      <section class="workspace" id="transactions">
+        <div class="transactions-panel panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Transactions <span class="count-pill" id="transaction-count">0</span></h2></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search entries" aria-label="Search transactions"></label></div>
+          <div class="list-controls"><div class="filter-tabs" role="group" aria-label="Filter transactions"><button class="filter active" data-filter="all" type="button">All</button><button class="filter" data-filter="income" type="button">Income</button><button class="filter" data-filter="expense" type="button">Expenses</button></div><button id="clear-all" class="text-button" type="button" hidden>Clear all</button></div>
+          <div class="transaction-list" id="money" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state"><div class="empty-mark">↗</div><strong>No transactions yet</strong><p>Add your first entry to see where your money is going.</p></div>
+          <div class="no-results" id="no-results" hidden>No entries match this search.</div>
+        </div>
 
-    <div id="display" >
-            <h4>items</h4>
-            <ul id="money"></ul>
-           
-        </div></div>
-    
-
-
-    <script src="script.js"> </script>
+        <aside class="form-panel panel"><div class="form-heading"><div class="eyebrow">MAKE A NOTE</div><h2>Add a transaction</h2><p>Keep your records up to date.</p></div>
+          <form id="transaction-form">
+            <label class="field-label" for="item">Description</label><div class="input-wrap"><span class="input-icon">✎</span><input id="item" name="item" type="text" placeholder="e.g. Freelance project" maxlength="60" required></div>
+            <label class="field-label" for="amount">Amount</label><div class="input-wrap amount-wrap"><span class="amount-prefix">R</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <label class="field-label" for="type">Type</label><div class="select-wrap"><select id="type" name="type"><option value="expense">Expense</option><option value="income">Income</option></select><span>⌄</span></div>
+            <div class="form-error" id="form-error" role="alert"></div><button class="submit-button" type="submit"><span>＋</span> Add transaction</button>
+          </form>
+          <div class="form-tip"><p>Tip: add income and expenses as they happen for a more accurate picture.</p></div>
+        </aside>
+      </section>
+      <footer class="footer"><span>Made for a little more financial clarity.</span><span>Ledger <b>·</b> Personal</span></footer>
+    </main>
+  </div>
 </body>
 </html>
